@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{font-family:'DM Sans',sans-serif;color:#f4f2ee;background:#101014;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:#101014}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.navbar{height:76px;padding:0 clamp(20px,6vw,88px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #28282f;background:#141419;position:sticky;top:0;z-index:5}
+.brand{font:700 1.65rem 'Space Grotesk',sans-serif;letter-spacing:-1px}.brand span{color:#ffb347}
+.navbar nav{display:flex;align-items:center;gap:25px;color:#c5c3ca;font-size:.93rem}.navbar nav a:hover,.navbar nav a.active{color:#ffb347}
+.nav-cta{padding:10px 15px;border:1px solid #ffb347;border-radius:9px;color:#ffb347!important}
+.nav-button{border:0;background:transparent;color:#c5c3ca;cursor:pointer}
+.page{width:min(1160px,88%);margin:0 auto;padding:48px 0 76px;min-height:70vh}
+.hero{padding:75px clamp(25px,7vw,90px);border:1px solid #39313a;border-radius:22px;background:radial-gradient(ellipse at 80% 20%,#4c2932 0%,transparent 48%),linear-gradient(120deg,#211c25,#17171d);min-height:350px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.eyebrow{color:#ffb347;font-size:.72rem;letter-spacing:2px;font-weight:700;margin:0 0 13px}
+.hero h1,.auth-card h1,.page h1{font:700 clamp(2.2rem,5vw,4rem) 'Space Grotesk',sans-serif;letter-spacing:-2px;margin:0 0 14px}
+.hero h1 span{color:#ffb347}.hero>p:not(.eyebrow){color:#c2bec7;margin:0 0 25px}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:12px 18px;background:#ffb347;color:#21170c;font-weight:700;cursor:pointer;transition:.2s}
+.primary-button:hover{background:#ffc36f;transform:translateY(-1px)}.primary-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.section{padding-top:58px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-heading h2,.subheading{font:600 1.8rem 'Space Grotesk',sans-serif;margin:0}
+.movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:22px}
+.movie-card{background:#19191f;border:1px solid #2c2c34;border-radius:14px;overflow:hidden;transition:.2s}.movie-card:hover{transform:translateY(-4px);border-color:#73553a}
+.movie-poster{width:100%;height:285px;object-fit:cover;display:block}.poster-placeholder{height:285px;display:grid;place-items:center;background:linear-gradient(135deg,#392b35,#1b202b);color:#ffb347;font:700 1.2rem 'Space Grotesk'}
+.movie-card-info{padding:16px}.movie-card-info h3{margin:0 0 6px;font:600 1.15rem 'Space Grotesk'}.movie-card-info p,.muted{color:#a7a4ae;font-size:.9rem}.text-link{color:#ffb347;font-weight:600;font-size:.9rem}
+.auth-page{min-height:72vh;display:grid;place-items:center;padding:40px 18px}.auth-card{width:min(440px,100%);padding:34px;background:#19191f;border:1px solid #303039;border-radius:17px}.auth-card h1{font-size:2.1rem;letter-spacing:-1px;margin-bottom:26px}
+.auth-card label{display:block;color:#d9d6dd;font-size:.9rem;margin:17px 0}.auth-card input{display:block;width:100%;margin-top:8px;padding:13px;border:1px solid #3b3b45;border-radius:8px;background:#111116;color:#fff;outline:none}.auth-card input:focus{border-color:#ffb347}
+.full-width{width:100%;margin-top:10px}.form-foot{text-align:center;color:#aaa6b0;font-size:.9rem;margin:20px 0 0}.form-foot a,.notice a,.success a{color:#ffb347}.small{font-size:.8rem}
+.error{padding:12px 14px;background:#3b2025;color:#ffb4b4;border-radius:8px}.success{padding:12px 14px;background:#1e392b;color:#a8e8bc;border-radius:8px}.notice{padding:18px;background:#1b1b22;border:1px solid #303039;border-radius:10px;color:#c7c3cc}
+.detail-layout{display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:42px;align-items:start}.detail-poster{width:100%;max-height:490px;object-fit:cover;border-radius:15px}.detail-layout h1{font-size:3rem}.description{line-height:1.8;color:#d0cdd4;margin:25px 0 35px}.subheading{font-size:1.45rem;margin-bottom:15px}
+.show-list{display:grid;gap:12px}.show-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px;background:#1a1a21;border:1px solid #303039;border-radius:12px}.show-row p{margin:6px 0}.price{color:#ffb347;font-weight:700}
+.narrow-page{max-width:760px}.screen-label{text-align:center;padding:13px;margin:35px auto 28px;width:75%;border-top:4px solid #ffb347;border-radius:50% 50% 0 0;color:#aaa;font-size:.75rem;letter-spacing:3px}
+.seat-grid{display:grid;grid-template-columns:repeat(5,minmax(42px,1fr));gap:13px;max-width:440px;margin:auto}.seat{padding:13px 5px;border:1px solid #427e5a;border-radius:8px;background:#193325;color:#c8f5d7;cursor:pointer}.seat.selected{background:#ffb347;color:#21170c;border-color:#ffb347}.seat.booked{background:#4a3337;border-color:#75464e;color:#c8aeb2;cursor:not-allowed}
+.seat-legend{display:flex;justify-content:center;gap:22px;margin:25px 0;color:#bbb;font-size:.85rem}.seat-legend span{display:flex;align-items:center;gap:7px}.legend-dot{width:10px;height:10px;border-radius:3px;background:#193325}.selected-dot{background:#ffb347}.booked-dot{background:#75464e}
+.booking-summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px;background:#1b1b22;border:1px solid #34343d;border-radius:12px;margin-top:25px}.booking-summary div{display:grid;gap:5px}
+.booking-list{display:grid;gap:16px;margin-top:25px}.booking-card{padding:22px;background:#1a1a21;border:1px solid #303039;border-radius:13px}.booking-card h2{font:600 1.35rem 'Space Grotesk';margin:0}.booking-card p{margin:9px 0}.booking-card-top{display:flex;justify-content:space-between;align-items:center}.status{font-size:.75rem;font-weight:700;padding:6px 9px;border-radius:20px}.confirmed{background:#1e392b;color:#a8e8bc}.cancelled{background:#3b2025;color:#ffb4b4}
+.secondary-button{border:1px solid #a75a60;color:#ffb4b4;background:transparent;border-radius:8px;padding:9px 13px;cursor:pointer;margin-top:8px}.secondary-button:hover{background:#3b2025}
+.footer{text-align:center;border-top:1px solid #28282f;padding:25px;color:#88858f;font-size:.82rem}
+@media(max-width:700px){.navbar{height:auto;min-height:68px;padding:15px 5%;align-items:flex-start;gap:15px}.navbar nav{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:.82rem}.brand{font-size:1.35rem}.hero{padding:48px 25px}.detail-layout{grid-template-columns:1fr;gap:25px}.detail-poster{max-width:260px}.detail-layout h1{font-size:2.3rem}.booking-summary{align-items:stretch;flex-direction:column}.show-row{align-items:flex-start;flex-direction:column}.seat-grid{gap:8px}.seat-legend{gap:12px;font-size:.75rem}}
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.stat-card {
+  padding: 22px;
+  border: 1px solid #333;
+  border-radius: 12px;
+  background: #1c1c1c;
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.stat-card p {
+  color: #aaa;
+  margin-bottom: 0;
+}
+
+.admin-form {
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.admin-form select,
+.admin-form input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 7px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+}
+
+.admin-form label {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.admin-show-list {
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}
