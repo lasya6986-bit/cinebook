@@ -51,6 +51,7 @@ const createBooking = async (req, res) => {
 
       const totalAmount = seats.length * show.ticketPrice;
 
+
       const [booking] = await Booking.create(
         [{
           userId: req.userId,
