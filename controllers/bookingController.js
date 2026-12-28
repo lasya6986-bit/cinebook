@@ -166,7 +166,7 @@ const cancelBooking = async (req, res) => {
 
       if (updateResult.modifiedCount !== booking.seats.length) {
         throw new Error("SEAT_STATE_ERROR");
-      }
+      } 
 
       booking.status = "CANCELLED";
       await booking.save({ session });
