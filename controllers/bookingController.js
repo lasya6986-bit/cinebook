@@ -99,11 +99,24 @@ const getMyBookings = async (req, res) => {
     const bookings = await Booking.find({
       userId: req.userId
     })
-      .populate("showId");
+      .populate({
+  path: "showId",
+  populate: [
+    { path: "movieId" },
+    {
+      path: "screenId",
+      populate: {
+        path: "theatreId"
+      }
+    }
+  ]
+});
 
     res.json(bookings);
 
   } catch (error) {
+    console.error("Get bookings error:", error);
+
     res.status(500).json({
       message: "Failed to fetch bookings"
     });

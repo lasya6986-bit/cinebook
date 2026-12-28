@@ -43,7 +43,13 @@ export default function MyBookings() {
                   <div><p className="eyebrow">BOOKING</p><h2>{movie.title || "Movie booking"}</h2></div>
                   <span className={`status ${booking.status === "CONFIRMED" ? "confirmed" : "cancelled"}`}>{booking.status}</span>
                 </div>
-                <p className="muted">{theatre.name || "Theatre"} · {screen.screenName || "Screen"}</p>
+              <p className="muted">
+  {theatre.name || "Theatre"} · {screen.screenName || "Screen"}
+</p>
+
+<p className="muted">
+  {theatre.address || ""}, {theatre.city || ""}
+</p>
                 {show.startTime && <p>{new Date(show.startTime).toLocaleString()}</p>}
                 <p>Seats: <strong>{booking.seats.join(", ")}</strong></p>
                 <p>Total: <strong>₹{booking.totalAmount}</strong></p>
