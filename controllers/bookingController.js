@@ -9,19 +9,20 @@ const createBooking = async (req, res) => {
   try {
     const { showId, seats } = req.body;
 
-    if (!mongoose.isValidObjectId(showId) ||
-        !Array.isArray(seats) ||
-        seats.length === 0 ||
-        seats.length > 10 ||
-        seats.some(seat => typeof seat !== "string" || !seat.trim()) ||
-        new Set(seats).size !== seats.length) {
+    if (
+      !mongoose.isValidObjectId(showId) ||
+      !Array.isArray(seats) ||
+      seats.length === 0 ||
+      seats.length > 10 ||
+      seats.some(seat => typeof seat !== "string" || !seat.trim()) ||
+      new Set(seats).size !== seats.length
+    ) {
       return res.status(400).json({
         message: "Invalid booking details"
       });
     }
 
     await session.withTransaction(async () => {
-
       const show = await Show.findOne({
         _id: showId,
         status: "scheduled",
@@ -49,9 +50,10 @@ const createBooking = async (req, res) => {
         throw new Error("SEATS_NOT_AVAILABLE");
       }
 
+      // Calculate total on the backend
       const totalAmount = seats.length * show.ticketPrice;
 
-
+      // Create booking in the same transaction
       const [booking] = await Booking.create(
         [{
           userId: req.userId,
@@ -72,7 +74,6 @@ const createBooking = async (req, res) => {
     });
 
   } catch (error) {
-
     if (error.message === "SHOW_NOT_AVAILABLE") {
       return res.status(404).json({
         message: "Show is not available"
@@ -85,6 +86,8 @@ const createBooking = async (req, res) => {
       });
     }
 
+    console.error("Create booking error:", error);
+
     res.status(500).json({
       message: "Booking failed"
     });
@@ -94,23 +97,25 @@ const createBooking = async (req, res) => {
   }
 };
 
+
 const getMyBookings = async (req, res) => {
   try {
     const bookings = await Booking.find({
       userId: req.userId
-    })
-      .populate({
-  path: "showId",
-  populate: [
-    { path: "movieId" },
-    {
-      path: "screenId",
-      populate: {
-        path: "theatreId"
-      }
-    }
-  ]
-});
+    }).populate({
+      path: "showId",
+      populate: [
+        {
+          path: "movieId"
+        },
+        {
+          path: "screenId",
+          populate: {
+            path: "theatreId"
+          }
+        }
+      ]
+    });
 
     res.json(bookings);
 
@@ -123,12 +128,12 @@ const getMyBookings = async (req, res) => {
   }
 };
 
+
 const cancelBooking = async (req, res) => {
   const session = await mongoose.startSession();
 
   try {
     await session.withTransaction(async () => {
-
       const booking = await Booking.findOne({
         _id: req.params.id,
         userId: req.userId,
@@ -172,7 +177,6 @@ const cancelBooking = async (req, res) => {
     });
 
   } catch (error) {
-
     if (error.message === "BOOKING_NOT_FOUND") {
       return res.status(404).json({
         message: "Booking not found"
@@ -185,6 +189,8 @@ const cancelBooking = async (req, res) => {
       });
     }
 
+    console.error("Cancel booking error:", error);
+
     res.status(409).json({
       message: "Cancellation failed"
     });
@@ -193,6 +199,7 @@ const cancelBooking = async (req, res) => {
     await session.endSession();
   }
 };
+
 
 module.exports = {
   createBooking,
